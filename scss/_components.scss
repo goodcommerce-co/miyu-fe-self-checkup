@@ -1,0 +1,106 @@
+// COMPONENTS
+
+// Height
+.height {
+	&--full {
+		height: auto;
+		min-height: 100svh;
+	}
+}
+
+// Container
+.container {
+	&--center {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+}
+
+// Background
+.bg {
+	&--gradient {
+		background: $color-primary;
+		background: linear-gradient(180deg, $color-secondary 0%, $color-primary 100%);
+	}
+}
+
+// Text
+.text {
+	&--white {
+		color: $color-white;
+	}
+}
+
+// Buttom
+.button {
+	&--white-pink,
+	&--white-blue,
+	&--pink {
+		width: min(80%, 600px);
+		height: fit-content;
+		margin: 0 auto;
+		font-size: clamp(40px, 5vw, 80px);
+		text-align: center;
+		text-transform: uppercase;
+		font-weight: 700;
+		border-radius: 50px;
+		box-shadow: 0px 0px 20px 0px $color-stroke;
+		transition: color 300ms ease, background-color 300ms ease, opacity 300ms ease;
+	}
+
+	&--white {
+		&-pink {
+			color: $color-pink-100;
+			background-color: $color-white;
+			border: 5px solid $color-stroke;
+
+			&:hover {
+				color: $color-white;
+				background-color: $color-pink-100;
+			}
+		}
+
+		&-blue {
+			color: $color-primary;
+			background-color: #d4f0f1;
+			border: 5px solid $color-primary;
+			box-shadow: 0px 0px 20px 0px #d4f0f1;
+
+			&:hover {
+				color: #d4f0f1;
+				background-color: $color-primary;
+			}
+		}
+	}
+
+	&--pink {
+		color: $color-white;
+		background-color: $color-pink-200;
+
+		&:hover {
+			color: $color-pink-200;
+			background-color: $color-white;
+		}
+
+		&.disabled {
+			pointer-events: none;
+			opacity: 0.8;
+		}
+	}
+}
+
+// Loading
+.loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	.spinner-border {
+		width: min(64px, 5vw);
+		height: min(64px, 5vw);
+		border-color: $color-white;
+		border-right-color: transparent;
+	}
+}
