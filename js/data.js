@@ -509,6 +509,30 @@ App.data = [
 	},
 ];
 
+App.scoreKey = {
+	mood: "miyu_score_mood",
+	pikiran: "miyu_score_pikiran",
+	tubuh: "miyu_score_tubuh",
+	sosial: "miyu_score_sosial",
+	keterbukaan: "miyu_score_keterbukaan",
+};
+
+App.testKey = {
+	mood: "miyu_test_mood",
+	pikiran: "miyu_test_pikiran",
+	tubuh: "miyu_test_tubuh",
+	sosial: "miyu_test_sosial",
+	keterbukaan: "miyu_test_keterbukaan",
+};
+
 App.getData = function () {
 	return App.data;
+};
+
+App.getScoreKey = function (type, fallback = null) {
+	return App.scoreKey?.[type] ?? fallback;
+};
+
+App.getTestKey = function (type, fallback = null) {
+	return App.testKey?.[type] ?? fallback;
 };

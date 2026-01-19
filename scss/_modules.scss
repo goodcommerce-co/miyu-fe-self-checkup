@@ -102,11 +102,33 @@
 		}
 
 		&-pagination {
+			position: relative;
+			left: auto;
+			right: auto;
+			top: auto;
+			transform: none;
+			display: flex;
+			gap: 12px;
+
 			&-bullet {
-				width: 12px;
-				height: 12px;
-				margin: 8px 0;
+				width: clamp(20px, 2.2vw, 32px);
+				height: clamp(20px, 2.2vw, 32px);
+				margin: 0 !important;
 				background: $color-white;
+			}
+		}
+
+		&-control {
+			transition: opacity 0.2s ease;
+
+			&.disabled {
+				opacity: 0.5;
+				pointer-events: none;
+			}
+
+			svg {
+				width: clamp(32px, 3vw, 64px);
+				color: $color-white;
 			}
 		}
 	}
@@ -124,17 +146,15 @@
 			width: 100%;
 		}
 
-		.swiper-pagination {
+		&--button {
+			position: absolute;
 			top: calc(100% + 24px);
 			left: 50%;
 			right: auto;
 			transform: translateX(-50%);
 			display: flex;
+			align-items: center;
 			gap: 8px;
-
-			&-bullet {
-				margin: 0 !important;
-			}
 		}
 	}
 }
@@ -165,18 +185,32 @@
 			&-pagination {
 				position: relative;
 				top: auto;
+				bottom: auto;
 				left: auto;
 				right: auto;
 				transform: none;
-				margin: 24px 0 0;
 				justify-content: center;
 			}
 		}
 
 		&__control {
 			position: relative;
+			top: auto;
 			right: auto;
 			left: auto;
+			transform: none;
+
+			&--button {
+				width: min(80%, 600px);
+				margin: 24px 0 0;
+				position: relative;
+				top: auto;
+				right: auto;
+				left: auto;
+				transform: none;
+				align-items: center;
+				justify-content: space-between;
+			}
 
 			.button--white-pink {
 				width: min(80%, 600px);

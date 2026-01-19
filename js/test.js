@@ -5,7 +5,7 @@ $(document).ready(function () {
 	}
 
 	function getActiveTest(data) {
-		const typeParam = localStorage.getItem("selected_test") || "mood";
+		const typeParam = getQueryParam("type");
 		const activeData = data.find((item) => item.type === typeParam) || data.find((item) => item.type === "mood");
 		return activeData;
 	}
@@ -31,7 +31,7 @@ $(document).ready(function () {
             <input type="radio" name="${name}" value="${index + 1}" ${mainAttr} />
             <span class="test__radio--button-control"></span>
           </label>
-        `
+        `,
 			)
 			.join("");
 	}
@@ -62,7 +62,7 @@ $(document).ready(function () {
 
 	function renderSubmitButton() {
 		return `
-      <a id="test-submit" class="button--pink disabled" href="/result.html">Hasil</a>
+      <a class="button--pink test-submit disabled" href="/result.html">Hasil</a>
     `;
 	}
 
@@ -154,21 +154,20 @@ $(document).ready(function () {
 
 	function syncRadioPair(name, value) {
 		const targetName = getPairedName(name);
-
 		$(`input[type="radio"][name="${targetName}"][value="${value}"]`).prop("checked", true).trigger("change.sync");
 	}
 
 	function enableNavigation($radio) {
 		const $slide = $radio.closest(".swiper-slide");
-
-		$slide.find(".swiper--button-next, #test-submit").removeClass("disabled");
+		$slide.find(".swiper--button-next, .test-submit").removeClass("disabled");
 	}
 
 	function updateScore() {
+		const test = getQueryParam("type") || null;
+		const key = App.getScoreKey(test);
 		const totalScore = calculateTotalScore();
 
-		console.log("updateScore() totalScore: ", totalScore);
-		localStorage.setItem("score_test", totalScore);
+		localStorage.setItem(key, totalScore);
 	}
 
 	function handleRadioChange(e) {
@@ -183,12 +182,24 @@ $(document).ready(function () {
 		updateScore();
 	}
 
+	function updateResultButton(activeTest) {
+		const type = activeTest.type;
+		$(".test-submit").attr("href", `/result.html?type=${type}`);
+	}
+
+	function markTestCompleted(key) {
+		if (!key) return;
+		localStorage.setItem(key, "completed");
+	}
+
 	function initialize() {
 		const data = App.getData();
 		const activeTest = getActiveTest(data);
 
 		renderSwiper(activeTest);
 		initSwiper();
+
+		updateResultButton(activeTest);
 	}
 
 	initialize();
@@ -198,5 +209,16 @@ $(document).ready(function () {
 	$(document).on("click", ".test__navigation--button.disabled", function (e) {
 		e.preventDefault();
 		e.stopPropagation();
+	});
+
+	$(document).on("click", ".test-submit", function (e) {
+		e.preventDefault();
+
+		const test = getQueryParam("type") || null;
+		const key = App.getTestKey(test);
+		markTestCompleted(key);
+
+		const href = $(this).attr("href");
+		window.location.href = href;
 	});
 });

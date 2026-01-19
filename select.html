@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -81,9 +81,69 @@
 				<!-- swiper desktop -->
 
 				<div class="select__control">
-					<a href="/test.html" class="button--white-blue m-0">START</a>
-					<div class="swiper-pagination swiper-pagination--mobile d-lg-none"></div>
-					<div class="swiper-pagination swiper-pagination--desktop d-none d-lg-flex"></div>
+					<a id="button-start" href="/test.html" class="button--white-blue m-0">START</a>
+					<div class="select__control--button d-lg-none">
+						<div class="swiper--button-prev swiper--button-prev-mobile swiper-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="4"
+								stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M15 18L9 12L15 6" />
+							</svg>
+						</div>
+						<!-- select__control--button -->
+						<div class="swiper-pagination swiper-pagination--mobile"></div>
+						<!-- select__control--button -->
+						<div class="swiper--button-next swiper--button-next-mobile swiper-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="4"
+								stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M9 6L15 12L9 18" />
+							</svg>
+						</div>
+						<!-- select__control--button -->
+					</div>
+					<!-- select__control--button -->
+					<div class="select__control--button d-none d-lg-flex">
+						<div class="swiper--button-prev swiper--button-prev-desktop swiper-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="4"
+								stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M15 18L9 12L15 6" />
+							</svg>
+						</div>
+						<!-- select__control--button -->
+						<div class="swiper-pagination swiper-pagination--desktop"></div>
+						<!-- select__control--button -->
+						<div class="swiper--button-next swiper--button-next-desktop swiper-control">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="4"
+								stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M9 6L15 12L9 18" />
+							</svg>
+						</div>
+						<!-- select__control--button -->
+					</div>
+					<!-- select__control--button -->
 				</div>
 				<!-- select__control -->
 			</div>

@@ -1,4 +1,9 @@
 $(document).ready(function () {
+	function getQueryParam(name) {
+		const params = new URLSearchParams(window.location.search);
+		return params.get(name);
+	}
+
 	function getResultByTypeAndScore(data, type, score) {
 		const testData = data.find((item) => item.type === type);
 		if (!testData) {
@@ -37,7 +42,7 @@ $(document).ready(function () {
           <img class="result__heading--image-icon" src="${image}" alt="mood ${name}" />
         </div>
         <!-- result__heading--image -->
-        <a href="/finish.html" class="button--pink d-none d-lg-block">akhiri tes</a>
+        <a href="/select.html" class="button--pink button-submit d-none d-lg-block">lanjut tes</a>
       </div>
       <!-- result__heading -->
       <div class="result__content">
@@ -48,7 +53,7 @@ $(document).ready(function () {
         <!-- result__content--description -->
       </div>
       <!-- result__content -->
-      <a href="/finish.html" class="button--pink d-lg-none">akhiri tes</a>
+      <a href="/select.html" class="button--pink button-submit d-lg-none">lanjut tes</a>
     `;
 
 		$container.append(resultHtml);
@@ -61,13 +66,41 @@ $(document).ready(function () {
 		$(".result__loading").addClass("d-none");
 	}
 
+	function isAllTestCompleted(data) {
+		let firstIncompleteType = null;
+
+		const allCompleted = data.every((item) => {
+			const testKey = App.getTestKey(item.type);
+			if (!testKey) return false;
+
+			const status = localStorage.getItem(testKey) || "incomplete";
+			if (status !== "completed" && !firstIncompleteType) {
+				firstIncompleteType = item.type;
+			}
+
+			return status === "completed";
+		});
+
+		if (!allCompleted && firstIncompleteType) {
+			$(".button-submit").attr("href", `/select.html?pre=${firstIncompleteType}`).text("lanjut tes");
+		}
+
+		return allCompleted;
+	}
+
 	function initialize() {
 		const data = App.getData();
-		const test = localStorage.getItem("selected_test") || null;
-		const score = localStorage.getItem("score_test") || null;
+		const test = getQueryParam("type") || null;
+
+		const scoreKey = App.getScoreKey(test);
+		const score = localStorage.getItem(scoreKey) || null;
 
 		const result = getResultByTypeAndScore(data, test, score);
 		if (result) renderResult(result);
+
+		if (isAllTestCompleted(data)) {
+			$(".button-submit").attr("href", "/finish.html").text("akhiri tes");
+		}
 	}
 
 	initialize();

@@ -208,11 +208,31 @@ a {
   width: 50%;
   height: 90svh;
 }
+.select .swiper-pagination {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  transform: none;
+  display: flex;
+  gap: 12px;
+}
 .select .swiper-pagination-bullet {
-  width: 12px;
-  height: 12px;
-  margin: 8px 0;
+  width: clamp(20px, 2.2vw, 32px);
+  height: clamp(20px, 2.2vw, 32px);
+  margin: 0 !important;
   background: #ffffff;
+}
+.select .swiper-control {
+  transition: opacity 0.2s ease;
+}
+.select .swiper-control.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.select .swiper-control svg {
+  width: clamp(32px, 3vw, 64px);
+  color: #ffffff;
 }
 .select__control {
   z-index: 5;
@@ -226,16 +246,15 @@ a {
 .select__control .button--white-pink {
   width: 100%;
 }
-.select__control .swiper-pagination {
+.select__control--button {
+  position: absolute;
   top: calc(100% + 24px);
   left: 50%;
   right: auto;
   transform: translateX(-50%);
   display: flex;
+  align-items: center;
   gap: 8px;
-}
-.select__control .swiper-pagination-bullet {
-  margin: 0 !important;
 }
 
 @media screen and (max-width: 992px) {
@@ -259,16 +278,29 @@ a {
   .select .swiper-pagination {
     position: relative;
     top: auto;
+    bottom: auto;
     left: auto;
     right: auto;
     transform: none;
-    margin: 24px 0 0;
     justify-content: center;
   }
   .select__control {
     position: relative;
+    top: auto;
     right: auto;
     left: auto;
+    transform: none;
+  }
+  .select__control--button {
+    width: min(80%, 600px);
+    margin: 24px 0 0;
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+    align-items: center;
+    justify-content: space-between;
   }
   .select__control .button--white-pink {
     width: min(80%, 600px);
