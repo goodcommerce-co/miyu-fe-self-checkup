@@ -66,7 +66,7 @@ $(document).ready(function () {
 		$(".result__loading").addClass("d-none");
 	}
 
-	function isAllTestCompleted(data) {
+	function isLastTestCompleted(data) {
 		let firstIncompleteType = null;
 
 		const allCompleted = data.every((item) => {
@@ -85,7 +85,7 @@ $(document).ready(function () {
 			$(".button-submit").attr("href", `/select.html?pre=${firstIncompleteType}`).text("lanjut tes");
 		}
 
-		return allCompleted;
+		return getQueryParam("type") === "keterbukaan";
 	}
 
 	function initialize() {
@@ -98,7 +98,7 @@ $(document).ready(function () {
 		const result = getResultByTypeAndScore(data, test, score);
 		if (result) renderResult(result);
 
-		if (isAllTestCompleted(data)) {
+		if (isLastTestCompleted(data)) {
 			$(".button-submit").attr("href", "/finish.html").text("akhiri tes");
 		}
 	}

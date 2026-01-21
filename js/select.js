@@ -87,14 +87,13 @@ $(document).ready(function () {
 	// ==========================
 	swiperMobile = new Swiper(".swiper--mobile", {
 		slidesPerView: 1,
-		mousewheel: true,
+		cssMode: false,
+		simulateTouch: false,
+		allowTouchMove: false,
+		mousewheel: false,
+		keyboard: false,
 		pagination: {
 			el: ".swiper-pagination--mobile",
-			clickable: true,
-		},
-		navigation: {
-			nextEl: ".swiper--button-next-mobile",
-			prevEl: ".swiper--button-prev-mobile",
 		},
 		on: {
 			init() {
@@ -113,14 +112,13 @@ $(document).ready(function () {
 	swiperDesktop = new Swiper(".swiper--desktop", {
 		direction: "vertical",
 		slidesPerView: 1,
-		mousewheel: true,
+		cssMode: false,
+		simulateTouch: false,
+		allowTouchMove: false,
+		mousewheel: false,
+		keyboard: false,
 		pagination: {
 			el: ".swiper-pagination--desktop",
-			clickable: true,
-		},
-		navigation: {
-			nextEl: ".swiper--button-next-desktop",
-			prevEl: ".swiper--button-prev-desktop",
 		},
 		on: {
 			init() {

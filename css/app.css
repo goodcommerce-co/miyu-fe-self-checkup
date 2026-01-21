@@ -223,17 +223,6 @@ a {
   margin: 0 !important;
   background: #ffffff;
 }
-.select .swiper-control {
-  transition: opacity 0.2s ease;
-}
-.select .swiper-control.disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-.select .swiper-control svg {
-  width: clamp(32px, 3vw, 64px);
-  color: #ffffff;
-}
 .select__control {
   z-index: 5;
   position: absolute;
@@ -587,11 +576,12 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-around;
+  gap: min(32px, 4vw);
 }
 .finish__navigation a {
   margin: 0;
-  padding: min(24px, 2.8vw) min(40px, 4vw);
-  font-size: clamp(24px, 3.6vw, 48px);
+  padding: min(20px, 3vw) min(24px, 3.4vw);
+  font-size: clamp(18px, 3.6vw, 36px);
 }
 
 @media screen and (max-width: 992px) {
@@ -600,7 +590,6 @@ a {
   }
   .finish__navigation {
     flex-direction: column;
-    gap: 24px;
   }
 }
 @media screen and (max-width: 767px) {
