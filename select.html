@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SELF CHECK-up - Select</title>
+
+		<!-- bootstrap cdn -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+			crossorigin="anonymous" />
+
+		<!-- google fonts cdn -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+
+		<!-- swiper css -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+		<!-- custom css -->
+		<link rel="stylesheet" href="css/app.css" />
+	</head>
+	<body>
+		<section class="select height--full bg--gradient">
+			<div class="container container--center height--full">
+				<div class="swiper swiper--mobile d-lg-none">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide" data-selected="mood">
+							<img src="images/aku-dan-moodku.png" alt="aku-dan-moodku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="pikiran">
+							<img src="images/aku-dan-pikiranku.png" alt="aku-dan-pikiranku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="tubuh">
+							<img src="images/aku-dan-tubuhku.png" alt="aku-dan-tubuhku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="sosial">
+							<img src="images/aku-dan-sekitarku.png" alt="aku-dan-sekitarku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="keterbukaan">
+							<img src="images/keterbukaanku-pada-bantuan.png" alt="keterbukaanku-pada-bantuan" />
+						</div>
+						<!-- swiper-slide -->
+					</div>
+					<!-- swiper-wrapper -->
+				</div>
+				<!-- swiper mobile -->
+
+				<div class="swiper swiper--desktop d-none d-lg-block">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide" data-selected="mood">
+							<img src="images/aku-dan-moodku.png" alt="aku-dan-moodku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="pikiran">
+							<img src="images/aku-dan-pikiranku.png" alt="aku-dan-pikiranku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="tubuh">
+							<img src="images/aku-dan-tubuhku.png" alt="aku-dan-tubuhku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="sosial">
+							<img src="images/aku-dan-sekitarku.png" alt="aku-dan-sekitarku" />
+						</div>
+						<!-- swiper-slide -->
+						<div class="swiper-slide" data-selected="keterbukaan">
+							<img src="images/keterbukaanku-pada-bantuan.png" alt="keterbukaanku-pada-bantuan" />
+						</div>
+						<!-- swiper-slide -->
+					</div>
+					<!-- swiper-wrapper -->
+				</div>
+				<!-- swiper desktop -->
+
+				<div class="select__control">
+					<a id="button-start" href="/test.html" class="button--white-blue m-0">START</a>
+					<div class="select__control--button d-lg-none">
+						<div class="swiper-pagination swiper-pagination--mobile"></div>
+						<!-- select__control--button -->
+					</div>
+					<!-- select__control--button -->
+					<div class="select__control--button d-none d-lg-flex">
+						<div class="swiper-pagination swiper-pagination--desktop"></div>
+						<!-- select__control--button -->
+					</div>
+					<!-- select__control--button -->
+				</div>
+				<!-- select__control -->
+			</div>
+			<!-- container -->
+		</section>
+		<!-- select -->
+
+		<!-- jquery cdn -->
+		<script
+			src="https://code.jquery.com/jquery-3.7.1.slim.js"
+			integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc="
+			crossorigin="anonymous"></script>
+
+		<!-- swiper js -->
+		<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+		<!-- custom js -->
+		<script src="js/select.js"></script>
+	</body>
+</html>
